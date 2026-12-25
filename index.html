@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pablo Espinoza Benavides · Proyectos</title>
+<meta name="description" content="Proyectos de Pablo Espinoza Benavides, estudiante de Sistemas y Computación en la UNDAC: web, apps Android, IoT y automatizaciones.">
+<meta property="og:title" content="Pablo Espinoza Benavides · Proyectos">
+<meta property="og:description" content="Web, apps Android, IoT y automatizaciones desde Cerro de Pasco.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23172230'/%3E%3Cpath d='M4 12c6-6 10 8 16 4s6 0 8 2' fill='none' stroke='%23f3efe3' stroke-width='3'/%3E%3Ccircle cx='20' cy='16' r='4' fill='%23e0612f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<style>
+:root{
+  --papel:#f3efe3; --tinta:#172230; --gris:#4d5968; --rojo:#a83a15;
+  --cuadro:rgba(46,92,130,.10); --margen:184px;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; color:var(--tinta); font:400 1.1875rem/1.6 Newsreader,Georgia,serif;
+  background:var(--papel) linear-gradient(var(--cuadro) 1px,transparent 1px) 0 0/24px 24px;
+  background-image:linear-gradient(var(--cuadro) 1px,transparent 1px),linear-gradient(90deg,var(--cuadro) 1px,transparent 1px);
+}
+.hoja{max-width:1040px; margin:0 auto; padding:0 24px}
+a{color:inherit; text-decoration-color:var(--rojo); text-decoration-thickness:2px; text-underline-offset:4px}
+a:hover{color:var(--rojo)}
+a:focus-visible{outline:3px solid var(--rojo); outline-offset:3px}
+h1,h2,h3{font-weight:600; line-height:1.05; margin:0}
+.mono{font:400 .8125rem/1.7 var(--mono)}
+
+nav{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; padding:18px 0; border-bottom:2px solid var(--tinta)}
+nav ul{display:flex; gap:20px; list-style:none; margin:0; padding:0}
+
+.portada{display:grid; grid-template-columns:1fr 290px; gap:40px; align-items:end; padding:72px 0 56px}
+h1{font-size:clamp(3rem,9vw,6.5rem); letter-spacing:-.025em; line-height:.92}
+h1 em{display:block; font-weight:400; color:var(--rojo)}
+.portada p{max-width:34em; margin:28px 0 0; font-size:1.375rem; line-height:1.45}
+.ficha{margin:0; border:1px solid var(--tinta); background:#fbf9f2; box-shadow:6px 6px 0 var(--tinta)}
+.ficha div{padding:10px 14px; border-bottom:1px solid var(--tinta)}
+.ficha div:last-child{border:0}
+.ficha dt{color:var(--gris)}
+.ficha dd{margin:0; font-weight:600}
+
+h2{font-size:2rem; padding-bottom:12px; border-bottom:2px solid var(--tinta)}
+.registro{position:relative}
+.registro::before{content:""; position:absolute; top:0; bottom:0; left:var(--margen); border-left:2px solid var(--rojo)}
+article{display:grid; grid-template-columns:var(--margen) 1fr; padding:44px 0; border-bottom:1px solid var(--tinta)}
+article > div{min-width:0}
+.dato{padding-right:16px; color:var(--gris)}
+.dato b{display:block; font:400 3.5rem/1 Newsreader,Georgia,serif; color:var(--tinta); margin-bottom:8px}
+.dato span{display:block}
+.texto{padding-left:32px}
+h3{font-size:clamp(1.75rem,4vw,2.5rem); letter-spacing:-.01em}
+.texto > p{max-width:36em; margin:14px 0 0}
+.texto > .mono{margin-top:14px}
+.enlaces{display:flex; flex-wrap:wrap; gap:8px 24px; font-weight:600}
+
+figure{margin:28px 8px 0 0; max-width:640px}
+.foto{position:relative; transform:rotate(-.6deg)}
+.foto::before{content:""; position:absolute; z-index:1; top:-12px; left:36px; width:96px; height:24px; background:rgba(224,190,110,.65)}
+.foto img{display:block; width:100%; height:auto; border:1px solid var(--tinta); box-shadow:8px 8px 0 var(--tinta)}
+figcaption{color:var(--gris); margin-top:8px}
+.croquis svg{display:block; width:100%; height:auto}
+.croquis text{font:400 17px var(--mono); fill:var(--tinta); text-anchor:middle}
+
+.herramientas{padding:72px 0 0}
+table{width:100%; border-collapse:collapse}
+th,td{text-align:left; vertical-align:top; padding:12px 0; border-bottom:1px solid var(--tinta)}
+th{width:var(--margen); padding-right:16px; font:600 .8125rem/2.1 var(--mono)}
+td{padding-left:34px}
+
+footer.hoja{padding-top:72px; padding-bottom:64px}
+footer p{max-width:30em; font-size:1.5rem; line-height:1.4; margin:20px 0}
+
+@media (max-width:760px){
+  .portada{grid-template-columns:1fr; padding:48px 0 40px}
+  .registro::before{display:none}
+  article{grid-template-columns:1fr; gap:14px; padding:36px 0}
+  .dato{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px; padding:0}
+  .dato b{font-size:2.25rem; margin:0}
+  .texto{padding:0 0 0 16px; border-left:2px solid var(--rojo)}
+  th,td{display:block; width:auto}
+  th{border:0; padding-bottom:0}
+  td{padding:0 0 12px}
+  .croquis text{font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<header class="hoja">
+  <nav class="mono" aria-label="Principal">
+    <span>Libreta de proyectos · 2026</span>
+    <ul>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#herramientas">Herramientas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+  <div class="portada">
+    <div>
+      <h1>Pablo Espinoza <em>Benavides</em></h1>
+      <p>Estudio Ingeniería de Sistemas y Computación. Hago páginas, apps y equipos con sensores para problemas que tengo cerca: un río, un trámite, un negocio.</p>
+    </div>
+    <dl class="ficha mono">
+      <div><dt>Lugar</dt><dd>Cerro de Pasco, Perú<br>4 380 msnm</dd></div>
+      <div><dt>Estudios</dt><dd>UNDAC · VIII semestre</dd></div>
+      <div><dt>Ahora</dt><dd>Monitoreo del río San Juan</dd></div>
+      <div><dt>Código</dt><dd><a href="https://github.com/lespinozab-lab">github.com/lespinozab-lab</a></dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="hoja">
+  <section id="proyectos" aria-labelledby="t-proyectos">
+    <h2 id="t-proyectos">Proyectos</h2>
+    <div class="registro">
+
+      <article>
+        <div class="dato mono"><b>01</b><span>IoT</span><span>2026</span><span>Líder del equipo</span></div>
+        <div class="texto">
+          <h3>Monitoreo del río San Juan de Rancas</h3>
+          <p>Tres equipos con ESP32 que miden pH, turbidez, conductividad y temperatura del agua, con una página para ver las lecturas. Es un Proyecto de Innovación Formativa de la UNDAC: somos dos estudiantes y un asesor.</p>
+          <p class="mono">ESP32 · C++ · JavaScript · Supabase</p>
+          <p class="mono">El código es privado por las condiciones del proyecto.</p>
+          <figure class="croquis">
+            <svg viewBox="0 0 640 180" role="img" aria-label="Croquis de un río con tres puntos de muestreo: ajolote, nutria y pingüino">
+              <g fill="none" stroke="#172230" stroke-width="1.6">
+                <path d="M0 60C80 20 140 120 220 100S340 40 420 70S560 150 640 110"/>
+                <path d="M0 84C80 44 140 144 220 124S340 64 420 94S560 174 640 134"/>
+                <path d="M40 66q14-3 26 2M190 116q14 1 26-4M392 76q14-1 26 5" stroke-width="1"/>
+              </g>
+              <g fill="#a83a15"><circle cx="110" cy="84" r="8"/><circle cx="320" cy="78" r="8"/><circle cx="530" cy="128" r="8"/></g>
+              <text x="110" y="146">P1 · ajolote</text>
+              <text x="320" y="42">P2 · nutria</text>
+              <text x="530" y="66">P3 · pingüino</text>
+            </svg>
+            <figcaption class="mono">Croquis, no a escala.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article>
+        <div class="dato mono"><b>02</b><span>Web + IA local</span><span>2026</span><span>Proyecto de curso</span></div>
+        <div class="texto">
+          <h3>JAMELA</h3>
+          <p>Para estudiantes de Sistemas: la malla con sus prerrequisitos, horarios sin cruces, un quiz para elegir área y el Formulario Único de Trámite. La IA que conversa y redacta corre en el propio servidor. No es una aplicación oficial de la universidad.</p>
+          <p class="mono">React · FastAPI · Ollama · Docker</p>
+          <figure>
+            <div class="foto"><img src="img/jamela.webp" width="1000" height="625" alt="Portada de JAMELA: Tu carrera en Sistemas, paso a paso, con accesos a horarios, ruta de cursos y trámites" loading="lazy"></div>
+          </figure>
+        </div>
+      </article>
+
+      <article>
+        <div class="dato mono"><b>03</b><span>Sistemas a medida</span><span>2026</span><span>Con Walter</span></div>
+        <div class="texto">
+          <h3>PaWn Dev</h3>
+          <p>Nuestra marca para hacer sistemas a la medida de un negocio: ventas, inventario, cobros, citas y avisos. La página tiene demos por tipo de negocio y los casos que ya funcionan.</p>
+          <p class="mono">HTML · CSS · JavaScript</p>
+          <p class="mono enlaces"><a href="https://pawndev.vercel.app">Ver PaWn Dev</a></p>
+          <figure>
+            <div class="foto"><img src="img/pawn.webp" width="1000" height="625" alt="Portada de PaWn Dev: Construimos el sistema que su negocio necesita, junto a un panel de ventas de ejemplo" loading="lazy"></div>
+          </figure>
+        </div>
+      </article>
+
+      <article>
+        <div class="dato mono"><b>04</b><span>App Android</span><span>2026</span><span>Personal</span></div>
+        <div class="texto">
+          <h3>Mejora</h3>
+          <p>Mi app para ordenar el día: un despertador que solo se apaga escaneando un código QR o cumpliendo un reto, agenda, inglés, pomodoro por curso y un registro de decisiones.</p>
+          <p class="mono">Capacitor · Java · Supabase · Gemini</p>
+        </div>
+      </article>
+
+      <article>
+        <div class="dato mono"><b>05</b><span>Tienda web</span><span>2026</span><span>Proyecto académico</span></div>
+        <div class="texto">
+          <h3>Beauty Glow</h3>
+          <p>Tienda de cosméticos con catálogo, buscador, carrito y pedido por WhatsApp. Sin servidor ni base de datos. Los precios son de ejemplo.</p>
+          <p class="mono">HTML · CSS · JavaScript</p>
+          <p class="mono enlaces"><a href="https://beauty-glow-inky.vercel.app">Ver la tienda</a><a href="https://github.com/lespinozab-lab/glow-inky">Ver el código</a></p>
+          <figure>
+            <div class="foto"><img src="img/glow.webp" width="1000" height="625" alt="Portada de Beauty Glow: Tu belleza, tu estilo, a un clic" loading="lazy"></div>
+          </figure>
+        </div>
+      </article>
+
+      <article>
+        <div class="dato mono"><b>06</b><span>Automatización</span><span>2026</span><span>Personal</span></div>
+        <div class="texto">
+          <h3>Mi laptop trabaja sola</h3>
+          <p>Una nota de voz grabada en el celular llega a la laptop y queda escrita como nota; cada mañana se arma el resumen del día; otro script propone cómo ordenar las descargas y permite deshacer. La transcripción la hace IA local.</p>
+          <p class="mono">Python · Whisper · Ollama · Syncthing · Tareas de Windows</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="herramientas" id="herramientas" aria-labelledby="t-herramientas">
+    <h2 id="t-herramientas">Con qué trabajo</h2>
+    <table>
+      <tr><th scope="row">Web</th><td>HTML, CSS, JavaScript, React</td></tr>
+      <tr><th scope="row">Servidor y datos</th><td>Python, FastAPI, Supabase, Docker</td></tr>
+      <tr><th scope="row">Móvil</th><td>Capacitor, Java para Android</td></tr>
+      <tr><th scope="row">Electrónica</th><td>ESP32, C++, sensores de calidad de agua</td></tr>
+      <tr><th scope="row">IA local</th><td>Ollama, Whisper</td></tr>
+    </table>
+  </section>
+</main>
+
+<footer class="hoja" id="contacto">
+  <h2>Contacto</h2>
+  <p>¿Necesitas un sistema o una página? Escríbeme desde <a href="https://pawndev.vercel.app">PaWn Dev</a>, ahí está mi WhatsApp. El código que puedo mostrar está en <a href="https://github.com/lespinozab-lab">GitHub</a>.</p>
+</footer>
+
+</body>
+</html>
